@@ -47,3 +47,15 @@ Property<Boolean, Boolean> property;
 property.registerValueChangeEvent((targetProperty, currentValue, type, newValue) -> System.out.println("Value changed"));
 
 ```
+
+## Binding
+
+Sometimes all you care about is a small part and just want to register events for when that small part changes. Thankfully you can. In this example we take a Collection property and bind a property of boolean for if the collection is empty. 
+
+```java
+
+CollectionProperty<Integer, Collection<Integer>> property;
+Property<Boolean, Boolean> isEmptyProperty = new ReadOnlyPropertyImpl();
+isEmptyProperty.bindTo(property, collection -> collection.isEmpty()); 
+
+```
